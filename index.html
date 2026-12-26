@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
+<html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>츄니버스 CHUNEEVERSE | 따뜻한 손글씨, 든든한 디자인 길잡이</title>
@@ -181,7 +180,8 @@ nav .links a:hover{background:#ffffff1a}
 .mq .row{overflow:hidden}
 .mq .trk{display:flex;gap:10px;width:max-content;will-change:transform}
 .mq span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1.5px solid var(--line);background:#FBF8F3;border-radius:999px;padding:10px 18px;font-size:16px;font-weight:600}
-.mq i{font-style:normal;font-size:12.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px}
+.mq i{font-style:normal;font-size:12.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;background:var(--olive)}
+.mq .row:first-child i{background:var(--sage)}
 .no-mq .mq .trk{flex-wrap:wrap;width:auto}
 
 /* how */
@@ -417,8 +417,8 @@ footer .tl2{color:var(--cream);font-weight:600;font-size:15px}
   </div>
   <h3 style="margin:clamp(36px,4vw,56px) 0 14px">함께한 기업·기관</h3>
   <div class="mq" id="mq" aria-label="함께한 기업·기관 목록">
-    <div class="row" data-dir="-1"><div class="trk" data-g="교육" data-c="var(--sage)"></div></div>
-    <div class="row" data-dir="1"><div class="trk" data-g="행사,제작" data-c="var(--olive)"></div></div>
+    <div class="row" data-dir="-1"><div class="trk"><span><i>교육</i>호서대학교</span><span><i>교육</i>강원대학교</span><span><i>교육</i>연암공과대학교</span><span><i>교육</i>인천광역시교육청연수원</span><span><i>교육</i>제주고등학교</span><span><i>교육</i>천안공업고등학교</span><span><i>교육</i>HL그룹</span><span><i>교육</i>IBK투자증권</span><span><i>교육</i>KOTRA</span></div></div>
+    <div class="row" data-dir="1"><div class="trk"><span><i>행사</i>신한금융그룹</span><span><i>행사</i>VOLVO 에이치모터스</span><span><i>행사</i>AIG손해보험</span><span><i>행사</i>삼성SDI</span><span><i>행사</i>롯데백화점</span><span><i>행사</i>광주 서구 축제</span><span><i>제작</i>삼성전자 갤럭시 스튜디오</span><span><i>제작</i>CJ올리브영</span><span><i>제작</i>LG유플러스</span><span><i>제작</i>Canva Community Labs in Korea</span></div></div>
   </div>
 </div></section>
 
@@ -444,7 +444,7 @@ footer .tl2{color:var(--cream);font-weight:600;font-size:15px}
       <li><b>2023.10~</b><span>Canva 공식 크리에이터 ‘츄니즈’</span></li>
       <li><b>2017.03~</b><span>캘리그라피 작가 ‘츄니’: 전시, 외주, 행사, 출강</span></li>
       <li><b>실무</b><span>대기업 IT·공간디자인 부문 근무, 기업 실무 11년 5개월</span></li>
-      <li><b>학력</b><span>컴퓨터공학 공학사(독학학위제), 인하공업전문대학 컴퓨터시스템과</span></li>
+      
       <li><b>자격</b><span>Canva Certified Education Trainer, 프로크리에이트전문가 1급, 캘리그라피지도사, 데이터분석준전문가(ADsP), 데이터아키텍처준전문가(DAsP), 정보처리산업기사, 컴퓨터그래픽기능사</span></li>
       <li><b>소속</b><span>(사)한국캘리그라피디자인협회 정회원, 한국디지털아트워크협회, 백작캘리그라피 작가그룹</span></li>
     </ul>
@@ -476,13 +476,6 @@ footer .tl2{color:var(--cream);font-weight:600;font-size:15px}
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine=matchMedia('(pointer: fine)').matches;
 
-  /* 함께한 곳 목록 */
-  const clients={
-    '교육':['호서대학교','강원대학교','연암공과대학교','인천광역시교육청연수원','제주고등학교','천안공업고등학교','HL그룹','IBK투자증권','KOTRA'],
-    '행사':['신한금융그룹','VOLVO 에이치모터스','AIG손해보험','삼성SDI','롯데백화점','광주 서구 축제'],
-    '제작':['삼성전자 갤럭시 스튜디오','CJ올리브영','LG유플러스','Canva Community Labs in Korea']
-  };
-  $$('#mq .trk').forEach(t=>{t.innerHTML=t.dataset.g.split(',').map(k=>clients[k].map(n=>`<span><i style="background:${t.dataset.c}">${k}</i>${n}</span>`).join('')).join('')});
 
   /* 스크롤 진행 막대 */
   const bar=$('#bar');
@@ -570,5 +563,6 @@ footer .tl2{color:var(--cream);font-weight:600;font-size:15px}
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 }
 </script>
-</body>
-</html>
+
+
+</body></html>
