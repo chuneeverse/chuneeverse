@@ -86,6 +86,8 @@ nav .links a:hover{background:#ffffff1a}
 .half.b{background:var(--paper) var(--grain);color:var(--nink);border:1.5px solid #DED6C8}
 .half img.lg{width:clamp(96px,11vw,140px);height:auto;border-radius:50%}
 .half img.wm,.bhead img.wm{width:clamp(150px,17vw,220px);border-radius:18px}
+.half img.lg{display:block}
+.half img.wm{--m:calc((clamp(96px,11vw,140px) - clamp(150px,17vw,220px)*.2906)/2);margin:var(--m) 0 calc(var(--m) + 18px)}  /* 츄니즈 글자 로고를 츄니 원형 로고 높이에 맞춰 가운데 → 두 이름 높이 맞춤 */
 .half .nm{font:800 clamp(48px,7vw,92px)/1 Paperlogy,sans-serif;margin-top:18px}
 .half .en{font-size:clamp(15px,1.6vw,19px);opacity:.8;margin-top:6px}
 .half .one{font-size:clamp(17px,1.8vw,20px);font-weight:600;margin:14px 0 0;max-width:30ch}
