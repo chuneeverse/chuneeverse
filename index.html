@@ -43,7 +43,7 @@ p{margin:0 0 12px;max-width:64ch}
 .en{font-weight:600;letter-spacing:.5px}
 .star{position:relative}
 .star::after{content:"";position:absolute;right:-.36em;top:-.12em;width:.36em;height:.4em;background:url(img/star.svg) center/contain no-repeat}
-a:focus-visible,button:focus-visible,.stk:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:var(--green);color:var(--cream)}
@@ -157,13 +157,6 @@ nav .links a:hover{background:#ffffff1a}
 .chuneeds .svc3 article{background:#FBF8F3;border:1px solid #DED6C8}
 .chuneeds .svc3 .ex{color:var(--khaki)}
 .chuneeds .ig{background:var(--sage);color:#fff}
-.board{position:relative;height:clamp(440px,46vw,580px);border-radius:28px;background:#fff radial-gradient(#d9d2c4 1.2px,transparent 1.4px) 0 0/24px 24px;border:1.5px solid var(--line);overflow:hidden;margin-top:18px}
-.board .hint{position:absolute;left:18px;top:14px;font-size:14px;color:var(--khaki);background:#ffffffd9;padding:4px 12px;border-radius:999px;pointer-events:none;z-index:200}
-.board .canva{position:absolute;right:18px;top:14px;font:800 14px Paperlogy,sans-serif;color:var(--sage);pointer-events:none}
-.stk{position:absolute;cursor:grab;user-select:none;touch-action:none;transition:scale .2s,rotate .3s}
-.stk img{width:100%;pointer-events:none}
-.stk:hover{scale:1.05}
-.stk.drag{cursor:grabbing;scale:1.1;rotate:0deg!important}
 .lec{list-style:none;padding:0;margin:8px 0 0}
 .lec li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid #DED6C8;font-size:15.5px}
 .lec b{color:var(--sage);font-weight:800}
@@ -367,20 +360,6 @@ footer .tl2{color:var(--cream);font-weight:600;font-size:15px}
     <div><b>CCET</b><span>Canva Certified Education Trainer</span></div>
   </div>
 
-  <div class="sub2" style="margin-top:0"><h3>Canva에 올린 캘리그라피 요소</h3></div>
-  <div class="board" id="board" aria-label="Canva 디자인 요소 모음. 끌어서 옮길 수 있습니다">
-    <span class="hint">끌어서 옮겨 보세요</span><span class="canva">Canva Elements</span>
-    <div class="stk" tabindex="0" style="left:4%;top:16%;width:24%;rotate:-6deg"><img src="img/e1.png" alt="메리 크리스마스 캘리그라피"></div>
-    <div class="stk" tabindex="0" style="left:31%;top:10%;width:26%;rotate:3deg"><img src="img/e2.png" alt="삼일절 캘리그라피"></div>
-    <div class="stk" tabindex="0" style="left:62%;top:12%;width:15%;rotate:-3deg"><img src="img/e3.png" alt="입춘대길 건양다경 캘리그라피"></div>
-    <div class="stk" tabindex="0" style="left:78%;top:18%;width:19%;rotate:7deg"><img src="img/s1.png" alt="Canva Community Labs 캘리그라피 스티커"></div>
-    <div class="stk" tabindex="0" style="left:6%;top:56%;width:28%;rotate:4deg"><img src="img/e4.png" alt="congratulations 어린이날 캘리그라피"></div>
-    <div class="stk" tabindex="0" style="left:36%;top:48%;width:16%;rotate:-8deg"><img src="img/s2.png" alt="Canva Community Labs 캘리그라피 스티커"></div>
-    <div class="stk" tabindex="0" style="left:54%;top:52%;width:18%;rotate:5deg"><img src="img/e7.png" alt="추석 캘리그라피"></div>
-    <div class="stk" tabindex="0" style="left:74%;top:56%;width:16%;rotate:-4deg"><img src="img/e5.png" alt="Sale 캘리그라피"></div>
-    <div class="stk" tabindex="0" style="left:88%;top:60%;width:11%;rotate:6deg"><img src="img/s3.png" alt="Canva Community Labs 캘리그라피 스티커"></div>
-  </div>
-
   <div class="svc3" style="margin-top:clamp(36px,5vw,64px)">
     <article><h3>템플릿·요소 공급</h3><p>편집 가능한 템플릿, 캘리그라피 요소, 일러스트, 디지털 스티커를 만들어 글로벌 플랫폼에 공급합니다.</p><p class="ex">Canva(해외 로열티), 미리캔버스, OGQ</p></article>
     <article><h3>Canva 교육·출강</h3><p>대상과 목적에 맞춘 커리큘럼과 실습 자료로, AI를 함께 쓰는 실무 중심 Canva 교육을 합니다.</p><p class="ex">대학, 고등학교, 기업, 보육기관, 소상공인</p></article>
@@ -506,18 +485,6 @@ footer .tl2{color:var(--cream);font-weight:600;font-size:15px}
   /* 첫 화면 작품: 마우스를 따라 겹겹이 */
   const fan=$('.fan'),hero=$('.hero');
   if(fan&&fine&&!calm)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();fan.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));fan.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
-
-  /* 츄니즈 보드: 스티커 끌어 옮기기, 키보드는 방향키 */
-  const board=$('#board');let zTop=10;
-  $$('.stk',board).forEach(s=>{
-    let d=null;
-    const put=(x,y)=>{const bw=board.clientWidth,bh=board.clientHeight;x=Math.max(-s.offsetWidth*.3,Math.min(bw-s.offsetWidth*.7,x));y=Math.max(-s.offsetHeight*.3,Math.min(bh-s.offsetHeight*.7,y));s.style.left=x/bw*100+'%';s.style.top=y/bh*100+'%'};
-    s.addEventListener('pointerdown',e=>{if(e.button)return;d={x:e.clientX-s.offsetLeft,y:e.clientY-s.offsetTop};s.setPointerCapture(e.pointerId);s.classList.add('drag');s.style.zIndex=++zTop});
-    s.addEventListener('pointermove',e=>{if(d)put(e.clientX-d.x,e.clientY-d.y)});
-    const up=()=>{if(!d)return;d=null;s.classList.remove('drag');s.style.rotate=(Math.random()*12-6).toFixed(1)+'deg'};
-    s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
-    s.addEventListener('keydown',e=>{const k={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!k)return;e.preventDefault();s.style.zIndex=++zTop;put(s.offsetLeft+k[0],s.offsetTop+k[1])});
-  });
 
   /* 함께한 곳: 흐르는 띠 (스크롤하면 빨라지고, 잡고 끌 수 있음) */
   const mq=$('#mq');
